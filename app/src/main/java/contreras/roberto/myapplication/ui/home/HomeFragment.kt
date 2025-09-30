@@ -18,7 +18,10 @@ import contreras.roberto.myapplication.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
     var adaptador: RecordatorioAdapter? = null
-    var recordatorios: ArrayList<Recordatorio> = listaRecordatorios()
+
+    companion object {
+        var recordatorios: ArrayList<Recordatorio> = ArrayList<Recordatorio>()
+    }
 
     private var _binding: FragmentHomeBinding? = null
 
@@ -38,10 +41,14 @@ class HomeFragment : Fragment() {
         val root: View = binding.root
 
         homeViewModel.text.observe(viewLifecycleOwner) {
-            adaptador = RecordatorioAdapter(binding.root.context, recordatorios)
-            binding.gridView.adapter = adaptador
-
         }
+
+        if (recordatorios.isEmpty())
+            llenarRecordatorios()
+
+        adaptador = RecordatorioAdapter(binding.root.context, recordatorios)
+        binding.gridView.adapter = adaptador
+
         return root
     }
 
@@ -50,12 +57,14 @@ class HomeFragment : Fragment() {
         _binding = null
     }
 
-    fun listaRecordatorios(): ArrayList<Recordatorio> {
-        val recordatorios = ArrayList<Recordatorio>()
-        for (i in 1..9) {
-            recordatorios.add(Recordatorio("Everyday", "17:00", "Practice"))
-        }
-        return recordatorios
+    fun llenarRecordatorios() {
+        recordatorios.add(Recordatorio("Practice 1", arrayListOf("Tuesday"), "17:30"))
+        recordatorios.add(Recordatorio("Practice 2", arrayListOf("Monday", "Sunday"), "17:00"))
+        recordatorios.add(Recordatorio("Practice 3", arrayListOf("Wednesday"), "14:00"))
+        recordatorios.add(Recordatorio("Practice 4", arrayListOf("Saturday"), "11:00"))
+        recordatorios.add(Recordatorio("Practice 5", arrayListOf("Friday"), "13:00"))
+        recordatorios.add(Recordatorio("Practice 6", arrayListOf("Thursday"), "10:40"))
+        recordatorios.add(Recordatorio("Practice 7", arrayListOf("Monday"), "12:00"))
     }
 }
 
@@ -90,7 +99,7 @@ class RecordatorioAdapter: BaseAdapter {
         var hra = vista.findViewById(R.id.txtTiempoRecordatorio) as TextView
 
         nme.setText(recordatorio.nombre)
-        dia.setText(recordatorio.dias)
+        dia.setText(recordatorio.dias.toString())
         hra.setText(recordatorio.tiempo)
 
         return vista

@@ -25,6 +25,7 @@
         android:text="What do you want to remember to do?"/>
 
     <EditText
+        android:id="@+id/txt_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Take my pill"
@@ -51,6 +52,7 @@
                 android:textSize="20dp" />
 
             <CheckBox
+                android:id="@+id/ceck_mon"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"/>
@@ -64,6 +66,7 @@
                 android:textSize="20dp" />
 
             <CheckBox
+                android:id="@+id/ceck_tue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"/>
@@ -77,6 +80,7 @@
                 android:textSize="20dp" />
 
             <CheckBox
+                android:id="@+id/ceck_wed"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"/>
@@ -90,6 +94,7 @@
                 android:textSize="20dp" />
 
             <CheckBox
+                android:id="@+id/ceck_thu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"/>
@@ -103,6 +108,7 @@
                 android:textSize="20dp" />
 
             <CheckBox
+                android:id="@+id/ceck_fri"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"/>
@@ -116,6 +122,7 @@
                 android:textSize="20dp" />
 
             <CheckBox
+                android:id="@+id/ceck_sat"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"/>
@@ -129,6 +136,7 @@
                 android:textSize="20dp" />
 
             <CheckBox
+                android:id="@+id/ceck_sun"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"/>
@@ -145,9 +153,19 @@
         android:text="At what time?"/>
 
     <Button
+        android:id="@+id/btn_time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Set time"
         android:backgroundTint="@color/colorPrimary"/>
+
+    <Button
+        android:id="@+id/btn_done"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Done"
+        android:layout_gravity="center"
+        android:textSize="20dp"
+        android:backgroundTint="@color/colorAccent"/>
 
 </LinearLayout>
